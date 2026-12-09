@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d5b37">
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="icon" href="../img/icon-192.png">
+<title>どら山 予約（オンラインショップ）マニュアル</title>
+<style>
+:root{--w:820px;--bg:#1d5b37;--card:#fbfaf5;--ink:#2a2420;--sub:#776e65;--line:#e3ddd1;--cream:#f4f8ee;--onbg:#bcd3a8;
+  --coral:#d8552c;--coral-bg:#fcebe3;--gray-bg:#efebe3;--shadow:0 1px 2px rgba(60,40,20,.06),0 2px 10px rgba(60,40,20,.05)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+  background:var(--bg);color:var(--ink);font-size:15.5px;line-height:1.75;-webkit-font-smoothing:antialiased}
+.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid rgba(255,255,255,.12)}
+.top .in{max-width:var(--w);margin:0 auto;padding:10px 14px;display:flex;align-items:center;gap:10px}
+.top img{height:24px}
+.top b{color:var(--cream);font-size:16px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top a{color:var(--cream);text-decoration:none;font-weight:800;font-size:13px;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;white-space:nowrap}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 12px 60px}
+.hero{color:var(--cream);padding:26px 4px 6px}
+.hero .k{font-size:13px;color:var(--onbg);font-weight:800;letter-spacing:.08em}
+.hero h1{font-size:28px;line-height:1.35;margin:6px 0 8px}
+.hero p{margin:0;color:#dfe9d4}
+.toc{background:var(--card);border-radius:14px;padding:12px 14px;margin:16px 0;box-shadow:var(--shadow)}
+.toc b{font-size:13px;color:var(--sub)}
+.toc ol{margin:6px 0 0;padding-left:1.5em;columns:2;column-gap:20px;font-size:14.5px}
+.toc a{color:var(--ink);text-decoration:none;font-weight:700}
+section.ch{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:18px 18px 14px;margin:14px 0}
+section.ch>h2{display:flex;align-items:center;gap:10px;font-size:21px;line-height:1.35;margin:0 0 8px}
+section.ch>h2 .no{flex:none;width:34px;height:34px;border-radius:10px;background:var(--bg);color:var(--cream);display:grid;place-items:center;font-size:16px}
+h3{font-size:16.5px;margin:18px 0 6px;padding-left:10px;border-left:4px solid var(--coral);line-height:1.4}
+p{margin:6px 0}
+.lead{font-size:15.5px}
+ul,ol{margin:6px 0;padding-left:1.4em}
+li{margin:4px 0}
+b{color:#1d5b37}
+figure{margin:10px 0}
+figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+figcaption{font-size:13px;color:var(--sub);margin-top:4px}
+.two{display:flex;gap:16px;align-items:flex-start}
+.two>div{flex:1;min-width:0}
+table.kv{width:100%;border-collapse:collapse;font-size:14.5px;margin:8px 0}
+.kv th,.kv td{border:1px solid var(--line);padding:8px 9px;vertical-align:top;text-align:left}
+.kv th{background:var(--gray-bg);width:30%;font-size:13.5px}
+.note{background:var(--coral-bg);color:#7e2511;border-radius:12px;padding:10px 13px;margin:10px 0;font-size:14.5px}
+.note b{color:#7e2511}
+.foot{color:var(--onbg);text-align:center;font-size:12.5px;margin-top:20px}
+@media (max-width:640px){
+ .two{flex-direction:column}
+ .two>div{flex:none!important;width:100%}
+ .toc ol{columns:1}
+ .hero h1{font-size:23px}
+ .kv th,.kv td{display:block;width:100%;border-top:none}
+ .kv tr{display:block;border-top:1px solid var(--line)}
+ figure img{width:100%!important}
+}
+</style>
+</head>
+<body>
+<div class="top"><div class="in"><img src="../img/header-logo.png" alt=""><b>予約（オンラインショップ）マニュアル</b><a href="../">マニュアルへ</a></div></div>
+<div class="wrap">
+<div class="hero"><div class="k">DORAYAMA ONLINE SHOP</div><h1>予約（オンラインショップ）<br>店頭マニュアル</h1>
+<p>ホームページから入ったご予約を、お店の iPad で見て、作って、お渡しするまで。2026年12月10日版</p></div>
+<div class="toc"><b>もくじ</b><ol><li><a href="#c1">はじめに</a></li><li><a href="#c2">iPad で開く（ホーム画面のアイコン）</a></li><li><a href="#c3">朝いちばん：今日作るものを見る</a></li><li><a href="#c4">お渡しする（お持ち帰り）</a></li><li><a href="#c5">来なかったとき（来店なし）</a></li><li><a href="#c6">押し忘れの確認（来店チェック）</a></li><li><a href="#c7">通販を発送する（ヤマト・B2クラウド）</a></li><li><a href="#c8">店長・代表の画面（取り消し・返金など）</a></li><li><a href="#c9">困ったとき</a></li></ol></div>
+<section class="ch" id="c1"><h2><span class="no">1</span>はじめに</h2>
+<p class="lead">ホームページから入ったご予約を、お店の iPad で見て、作って、お渡しするための画面です。紙の予約と同じ内容が、写真つきで並びます。</p>
+<table class="kv">
+<tr><th>開くもの</th><td>店の iPad のホーム画面にある、緑の<b>「どら山 予約」</b>のアイコンを押します（置き方は 2 章）。</td></tr>
+<tr><th>合言葉</th><td>はじめの1回だけ、スタッフ用の合言葉（画面では「パスワード」）を入れます。スタッフの合言葉で開けるのは<b>「今日の予約」の画面だけ</b>です（来店チェックは、その画面のいちばん下にあります）。取り消しや返金はできません（店長・代表の画面）。</td></tr>
+<tr><th>新しい注文</th><td>1分ごとに自動で確かめて、増えたり変わったりしたら画面が新しくなります。押さなくても大丈夫です。</td></tr>
+<tr><th>お客様に届くメール</th><td>「お渡しした」「発送した」を押すと、お客様にお礼・発送のお知らせが自動で届きます。<b>押すのは、本当に渡したあと・本当に送ったあと</b>。</td></tr>
+</table>
+<figure><img src="img/whole.jpg" style="width:74%"><figcaption>今日の予約の全体。左＝お持ち帰り、右＝通販（今日発送）、上＝今日作るもの。いちばん下（画面を下へ送る）＝来店チェック。写真の名前・番号はすべて見本です。</figcaption></figure>
+</section><section class="ch" id="c2"><h2><span class="no">2</span>iPad で開く（ホーム画面のアイコン）</h2>
+<div class="two">
+<div style="flex:0 0 110px;text-align:center"><img src="img/icon.png" style="width:90px;border-radius:20px;border:none;margin:0 auto"><div style="font-size:13px">どら山 予約</div></div>
+<div><p style="margin-top:0">ホーム画面のこのアイコンを押すと、<b>「今日の予約」がすぐ開きます</b>。はじめの1回だけ合言葉を入れれば、<b>その iPad では180日のあいだ</b>入れ直さずに開けます。</p></div>
+</div>
+<h3>はじめの1回：合言葉を入れる</h3>
+<div class="two">
+<div><figure><img src="img/login.jpg" style="width:100%"><figcaption>合言葉を入れる画面。合言葉を入れて「ひらく」。</figcaption></figure></div>
+<div><ol>
+<li>アイコン（またはSafari）から開くと、この画面が出ます。</li>
+<li>合言葉を入れて<b>「ひらく」</b>を押します。</li>
+<li>次からは、この画面は出ません（180日たったときと、合言葉を変えたときだけ、もう一度出ます）。</li>
+</ol>
+<p class="note">店の iPad 以外（自分のスマホなど）で入れないでください。入れた機械も180日のあいだ開けるようになります。入れてしまったら、上の並びのいちばん右の<b>「ログアウト」</b>を押します（「ログアウトしますか？」で「OK」）。</p></div>
+</div>
+<h3>アイコンの置き方（はじめに1回・店長）</h3>
+<figure><img src="img/steps.png" style="width:100%"><figcaption>Safari で dorayama.com/onlineshop/admin/today を開く → 合言葉を入れる → 共有のボタン（四角から上向きの矢印）→「ホーム画面に追加」。</figcaption></figure>
+<p class="note">「ホーム画面に追加」のときに<b>「Webアプリとして開く」</b>という切り替えが出たら、<b>オフ</b>にして「追加」を押します（オンのままだと、予約の印刷がしにくくなります）。</p>
+</section><section class="ch" id="c3"><h2><span class="no">3</span>朝いちばん：今日作るものを見る</h2>
+<figure><img src="img/top.jpg" style="width:100%"><figcaption>上の段。品ごとの数と合計。</figcaption></figure>
+<ul>
+<li>上の段の札が、<b>今日作る数</b>です（お持ち帰りと、今日発送する通販の分を合わせた数）。右の黒い札が合計です。</li>
+<li>「明日」を押すと、明日の分が見られます。仕込みの量を決めるときに使います。</li>
+<li>予約（紙）は、<b>前の日の16時</b>に自動で印刷されます。<b>「予約を印刷」</b>を押すと、1分ほどで店の複合機から<b>B5の紙（横向き）</b>で出ます。紙も、この画面と同じ並び（1枚目に今日作る数と注文の一覧、続いて1件ずつ）です（画面の上に「印刷を頼みました」→「予約を印刷しました」と出ます）。</li>
+<li>前の日の16時より後に入ったご注文には、カードに赤い<b>「追加依頼（18:30）」</b>のように、入った時刻つきの札が付きます。朝7時30分に自動で追加分が刷られます。<b>のし紙</b>は、作る日の前日の朝7時30分を過ぎてから入ったご注文なら、夜中でも<b>のし紙だけ先に</b>刷られます（あとの予約には同じのし紙は付きません）。茶色の<b>「テイクイーツ」</b>の札は、テイクイーツのご注文です（お渡ししたら「お渡しした」を押す。お客様へのメールは送りません）。</li>
+</ul>
+<figure><img src="img/late.jpg" style="width:78%"><figcaption>赤い「追加依頼（時刻）」の札がついた注文は、朝の紙に載っていません。</figcaption></figure>
+</section><section class="ch" id="c4"><h2><span class="no">4</span>お渡しする（お持ち帰り）</h2>
+<p>お持ち帰りは、受け取りの時刻の早い順に並びます。<b>まず右上の色で、お会計があるかを見ます。</b></p>
+<div class="two">
+<div><figure><img src="img/card_store.jpg" style="width:100%"><figcaption>赤い枠「お会計 1,495円」＝店頭払い。レジでお会計してからお渡し。</figcaption></figure></div>
+<div><figure><img src="img/card_paid.jpg" style="width:100%"><figcaption>緑の「お支払い済み」＝カード等で支払い済み。お金はいただかずにお渡し。</figcaption></figure></div>
+</div>
+<ol>
+<li>お名前と番号（7桁）を確かめ、写真と数を見ながら品をそろえます。</li>
+<li>黄色い枠の<b>「ご要望」</b>があれば、必ず読みます（例：1つずつ渡しやすく）。</li>
+<li>のし・袋・ポイントカードは、下の小さな札に出ます。もっと見たいときは<b>「詳しく」</b>。</li>
+<li><b>「催事用の包装に変更（日持ち 中5日）×個数」</b>の札があれば、その数を催事用の包装にします（お客様が1個20円で選んだもの。ふだんは中2日）。</li>
+<li>お渡ししたら<b>「お渡しした」</b>を押し、確認で「OK」。お客様にお礼のメールが届き、カードは下の「済み」に移ります。</li>
+</ol>
+<p class="note">店頭払いの方へのお礼のメールには、お支払いの欄に<b>「店頭でお支払い済み」</b>と出ます。だから<b>「お渡しした」は、お会計が済んでから</b>押してください。</p>
+<figure><img src="img/done.jpg" style="width:60%"><figcaption>押し間違えたときは「済み」の中の「戻す」で元に戻せます（お礼のメールはもう届いています）。</figcaption></figure>
+</section><section class="ch" id="c5"><h2><span class="no">5</span>来なかったとき（来店なし）</h2>
+<p>受け取りの時刻を過ぎても、<b>ご連絡なくお見えにならなかったとき</b>だけ、その日の閉店時に<b>「来店なし」</b>を押します。ご連絡があった・遅れて来られそうなときは押しません。</p>
+<table class="kv">
+<tr><th>店頭払いの方</th><td>次から「店頭払い」を選べなくなります（カード払いなら注文できます）。</td></tr>
+<tr><th>お支払い済みの方</th><td>お代はいただいたままです（取り消しの期限を過ぎているので返金しません）。次からもふだんどおり注文できます。</td></tr>
+<tr><th>お客様へ</th><td>どちらも、お客様へのメールは送りません。</td></tr>
+<tr><th>押し間違えたら</th><td>「済み」の中の「来店なし」の札にある<b>「解除」</b>を押します。</td></tr>
+</table>
+</section><section class="ch" id="c6"><h2><span class="no">6</span>押し忘れの確認（来店チェック）</h2>
+<p>前の日の店頭払いのご予約で、「お渡しした」も「来店なし」も押されていないものがあると、今日の予約の上に<b>「前の日の押し忘れ ◯件」</b>と出ます。横の<b>「下の『来店チェック』で押す」</b>を押すと、画面のいちばん下の<b>来店チェック</b>に移ります（画面を下へ送っても同じです）。</p>
+<figure><img src="img/raiten.jpg" style="width:100%"><figcaption>今日の予約のいちばん下の来店チェック。お見えになっていたら「来ていた」、来なかったら「来店なし」。</figcaption></figure>
+<p>その下の<b>「最近の来店なし」</b>には、来店なしにした方が並びます。押し間違いや、あとからご連絡があったときは<b>「解除」</b>を押します。</p>
+<p class="note">どちらも押さなければ、そのお客様が次から断られることはありません。分からないときは押さずに店長へ。「来ていた」を押しても、お客様へのメールは送りません。</p>
+</section><section class="ch" id="c7"><h2><span class="no">7</span>通販を発送する（ヤマト・B2クラウド）</h2>
+<div class="two">
+<div><figure><img src="img/ship.jpg" style="width:100%"><figcaption>右の列「通販（今日発送）」。</figcaption></figure></div>
+<div><ol>
+<li>品をそろえて箱に詰めます（中身は写真と数で確認）。</li>
+<li><b>①「送り状データ」</b>を押してファイルを保存します。</li>
+<li>B2クラウドで、そのファイルを取り込んで送り状を印刷します（基本レイアウト・開始行2）。箱に貼ります。</li>
+<li>B2クラウドの<b>「発行済みデータ」</b>を保存し、<b>②「伝票番号を読み込む」</b>で選びます。</li>
+<li>確認の表で、注文番号とお届け先・伝票番号の組を確かめて<b>「この◯件を発送済みにする」</b>。お客様に発送のお知らせ（伝票番号つき）が届きます。</li>
+</ol>
+<p class="note">伝票番号を手で入れるときは、カードの「伝票番号を手で入れる」から（12桁）。カードに赤い注意が出ていたら、住所や名前が送り状に入りきらない・使えない字があります。B2クラウドの画面で直してから印刷します。</p>
+</div></div>
+</section><section class="ch" id="c8"><h2><span class="no">8</span>店長・代表の画面（取り消し・返金など）</h2>
+<div class="two"><div style="flex:0 0 38%"><figure><img src="img/order.jpg" style="width:100%"><figcaption>注文1件の画面（お支払い済みの見本）。</figcaption></figure></div><div><p style="margin-top:0">管理の合言葉（店長・代表用）で入ると、上に「今日の予約・注文一覧・売上・商品・設定・サイトを確認」が並びます（「サイトを確認」はお客様が見る画面を別の画面で開きます）。<b>今いる画面は深緑の枠</b>で示されます。iPad では<b>画面を横にすべらせると隣の画面へ</b>移れます（指を左へ＝右隣、右へ＝左隣）。注文番号を押すと、1件の画面になります。</p>
+<p class="note">店長・代表の画面は、<b>自分のスマホやパソコン</b>で開いてください。店の iPad に管理の合言葉を入れると、その iPad はスタッフも取り消し・返金ができる状態で180日覚えてしまいます。やむをえず店の iPad で入ったときは、終わったら上の並びのいちばん右の<b>「ログアウト」</b>を押して覚えたのを消し、スタッフの合言葉で入り直します。</p></div></div>
+<table class="kv">
+<tr><th>取り消す</th><td>お客様にご連絡のうえで押します。<b>カード等で払われた注文は、自動で全額返金</b>され、お客様に取り消しのメールが届きます。2回押しても返金は1回だけです。「返金要確認」と出たら、Stripe の画面で確かめます。</td></tr>
+<tr><th>お客様の取り消し</th><td>お客様はご自分で、<b>製造日の前日16時まで</b>取り消し・日時の変更ができます（予約を刷る時刻）。それを過ぎたら、お店に電話でのご相談になります。</td></tr>
+<tr><th>来店なしにする（お支払い済み）</th><td>お支払い済みで来られなかった注文に。今日の予約の「来店なし」と同じです。</td></tr>
+<tr><th>お知らせメールを作り直す／予約（PDF）</th><td>メールが届かないと言われたとき・紙を1枚だけ刷り直したいときに。</td></tr>
+<tr><th>商品</th><td>品の公開・停止・説明・写真（一覧では名前の左に1枚目の写真が出ます）。<b>販売を終えた品は、商品の画面の「しまう」</b>を押すと、お客様の画面から消え、商品一覧のいちばん下の「しまった商品」に畳まれます（消さないので、過去の注文・売上・写真は残ります）。旬どらのように期間を入れた品は、期間が終わると押さなくても自動で下に移ります。来年また使うときは「複製して作る」（写真と期間は入れ直し）。戻すときは「一覧に戻す」。</td></tr>
+<tr><th>設定</th><td>休業日（年末年始など）、受け取り時間はここで変えます。</td></tr>
+<tr><th>売上</th><td>日ごと・品ごとの売上。カードの売上は、Stripe から毎週月曜に手数料を引いて PayPay銀行へ入金されます。</td></tr>
+<tr><th>公開前点検</th><td>「設定」の画面のいちばん上から開きます。鍵・メール・決済などの準備がそろっているかを自動で確かめる画面です。全部「OK」になってから公開します。</td></tr>
+</table>
+</section><section class="ch" id="c9"><h2><span class="no">9</span>困ったとき</h2>
+<table class="kv">
+<tr><th>注文が画面に出てこない</th><td>画面のいちばん上で指を下へ引き、「離すと更新します」で離して読み直します（閉じて5分たつと自動でも読み直します）。それでも出ないときは、店長が「注文一覧」で番号を探します（取り消し済み・別の日の可能性）。</td></tr>
+<tr><th>「お渡しした」を押し間違えた</th><td>「済み」の中の「戻す」。お礼のメールはもう届いているので、必要ならお客様にひとことお詫びを。</td></tr>
+<tr><th>「来店なし」を押し間違えた</th><td>「済み」の中の「解除」。</td></tr>
+<tr><th>お客様が番号を覚えていない</th><td>お名前（カタカナ）と受け取り時刻で探します。メールの「ご注文の確認」にも番号があります。</td></tr>
+<tr><th>領収書がほしいと言われた</th><td>お客様がご注文のページから、ご自分で宛名を入れて出せます。メールのリンクから開けるとご案内ください。</td></tr>
+<tr><th>カードの支払いについて聞かれた</th><td>お店ではカード番号を見られません。返金や支払いの問い合わせは店長・代表へ。</td></tr>
+<tr><th>アイコンを押したら合言葉の画面が出た</th><td>180日たったか、合言葉が変わったときです。スタッフの合言葉を入れて「ひらく」。合言葉が分からなければ店長へ。</td></tr>
+<tr><th>画面が開けない・合言葉がちがう</th><td>15分に10回まちがえると、しばらく入れなくなります。15分待つか、店長へ。</td></tr>
+<tr><th>「開けるのは今日の予約だけ」と出た</th><td>スタッフの合言葉で、店長・代表の画面を開こうとしたときの表示です。「今日の予約へ」を押して戻ります。</td></tr>
+<tr><th>「ログアウト」を押してしまった</th><td>確かめの小窓で「キャンセル」なら何も起きません。「OK」を押したときは、合言葉の画面が出るので、スタッフの合言葉を入れ直します。</td></tr>
+<tr><th>アイコンが消えた・iPad を替えた</th><td>2 章の「アイコンの置き方」をもう一度。</td></tr>
+</table>
+</section>
+<p class="foot">門仲どらやき どら山 總本舗　2026年12月10日版</p>
+</div>
+</body>
+</html>
