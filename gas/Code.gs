@@ -3,7 +3,8 @@
  * Data lives in hidden tabs of the seizou spreadsheet:
  *   _manual_content : category | type | label | text | photo | src
  *   _manual_updates : date | title | note | category | by
- *   _app_config     : key | value   (key "manual_edit_code" = edit passcode)
+ *   _app_config     : key | value   (key "manual_edit_code" = edit passcode, "kisoku_owner_sha" = 書類を載せる社長の合言葉のSHA-256)
+ *   _docs           : 就業規則などの書類（PDFをbase64で分割保存。下の「書類」）
  *   _manual_history : 日時 | 操作(追加/修正/削除) | カテゴリ | 前3列 | 後3列 | 記入者 | 取り込み済み
  *                     (アプリでの追加・修正・削除の記録。元に戻す時の控えであり、
  *                      生成スクリプトへ取り込む前の全置換(seed)を止める目印にもなる)
@@ -324,6 +325,10 @@ function doGet(e) {
   }
   if (action === 'ping') return _json({ ok: true, t: String(new Date()) });
 
+  // 就業規則などの書類（だれでも読める。載せるのは社長だけ）→ 下の「書類」
+  if (action === 'docs') return _json(_docList());
+  if (action === 'doc') return _json(_docGet(String(e.parameter.id || '')));
+
   // 催事報告アプリ（本部の一覧。合言葉が要る）→ Saiji.gs
   if (action === 'saiji_list') return _json(_saijiList(e));
 
@@ -371,6 +376,11 @@ function doPost(e) {
     var p = JSON.parse((e && e.postData && e.postData.contents) || '{}');
     // 催事報告アプリ（販売員の送信。派遣会社の人も使うので合言葉なし）→ Saiji.gs
     if (p.action === 'saiji_submit') return _json(_saijiSubmit(p));
+    // 書類の掲載・取り下げは社長専用の合言葉（スタッフの編集用の合言葉では通らない）
+    if (p.action === 'doc_put' || p.action === 'doc_del') {
+      if (!_ownerOk(p.owner)) return _json({ ok: false, error: 'BAD_OWNER_CODE' });
+      return _json(p.action === 'doc_put' ? _docPut(p) : _docDel(String(p.id || '')));
+    }
     if (String(p.code || '').trim() !== _code() || !_code()) {
       return _json({ ok: false, error: 'BAD_CODE' });
     }
@@ -678,4 +688,112 @@ function _saijiList(e) {
   }
   var rv = Object.keys(recent).map(function (k) { return { venue: k, last: recent[k] }; });
   return { ok: true, date: day, items: items, recentVenues: rv };
+}
+
+/* ---------- 書類（就業規則など） ----------
+ * タブ _docs : id | 題名 | ファイル名 | 掲載日時 | バイト数 | 分割番号 | 中身(base64の一部)
+ * PDFを base64 にして 45,000 字ずつ行に分けて置く（セル1つの上限 50,000 字のため）。
+ * 読むのはだれでも可（スタッフへの周知のため）。載せる・下ろすのは _app_config の
+ * kisoku_owner_sha（社長の合言葉の SHA-256）と一致したときだけ。
+ */
+var T_DOCS = '_docs';
+var DOC_PART = 45000;
+var DOC_MAX_BYTES = 8 * 1024 * 1024;
+
+function _shDocs() {
+  var sh = _ss().getSheetByName(T_DOCS);
+  if (!sh) {
+    sh = _ss().insertSheet(T_DOCS);
+    sh.appendRow(['id', '題名', 'ファイル名', '掲載日時', 'バイト数', '分割番号', '中身']);
+    sh.hideSheet();
+  }
+  return sh;
+}
+
+function _sha256hex(s) {
+  var b = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(s), Utilities.Charset.UTF_8);
+  return b.map(function (x) { return ('0' + (x & 255).toString(16)).slice(-2); }).join('');
+}
+
+function _ownerOk(code) {
+  var c = String(code || '').trim();
+  if (!c) return false;
+  var rows = _values(T_CONFIG);
+  for (var i = 0; i < rows.length; i++) {
+    if (String(rows[i][0]).trim() === 'kisoku_owner_sha') {
+      var want = String(rows[i][1]).trim().toLowerCase();
+      return want.length === 64 && _sha256hex(c) === want;
+    }
+  }
+  return false;
+}
+
+function _docRows() {
+  var sh = _shDocs();
+  var n = sh.getLastRow();
+  if (n < 2) return [];
+  return sh.getRange(2, 1, n - 1, 6).getValues();  // 中身の列は読まない（一覧は軽く）
+}
+
+function _docList() {
+  var seen = {}, out = [];
+  _docRows().forEach(function (r) {
+    var id = String(r[0]);
+    if (!id || seen[id]) return;
+    seen[id] = 1;
+    out.push({ id: id, title: String(r[1]), file: String(r[2]), at: String(r[3]), bytes: Number(r[4]) || 0 });
+  });
+  return { ok: true, docs: out };
+}
+
+function _docGet(id) {
+  if (!id) return { ok: false, error: 'NO_ID' };
+  var sh = _shDocs();
+  var n = sh.getLastRow();
+  if (n < 2) return { ok: false, error: 'NOT_FOUND' };
+  var v = sh.getRange(2, 1, n - 1, 7).getValues().filter(function (r) { return String(r[0]) === id; });
+  if (!v.length) return { ok: false, error: 'NOT_FOUND' };
+  v.sort(function (a, b) { return Number(a[5]) - Number(b[5]); });
+  return { ok: true, id: id, title: String(v[0][1]), file: String(v[0][2]), at: String(v[0][3]),
+           bytes: Number(v[0][4]) || 0, b64: v.map(function (r) { return String(r[6]); }).join('') };
+}
+
+function _docDel(id) {
+  if (!id) return { ok: false, error: 'NO_ID' };
+  var sh = _shDocs();
+  var n = sh.getLastRow();
+  if (n < 2) return { ok: true, deleted: 0 };
+  var ids = sh.getRange(2, 1, n - 1, 1).getValues();
+  var cnt = 0;
+  for (var i = ids.length - 1; i >= 0; i--) {
+    if (String(ids[i][0]) === id) { sh.deleteRow(i + 2); cnt++; }
+  }
+  return { ok: true, deleted: cnt };
+}
+
+function _docPut(p) {
+  var title = String(p.title || '').trim().slice(0, 60);
+  var file = String(p.file || '').trim().slice(0, 120);
+  var b64 = String(p.b64 || '').replace(/\s/g, '');
+  if (!title) return { ok: false, error: 'NO_TITLE' };
+  if (!/\.pdf$/i.test(file)) return { ok: false, error: 'NOT_PDF' };
+  if (!b64 || !/^[A-Za-z0-9+\/=]+$/.test(b64)) return { ok: false, error: 'BAD_DATA' };
+  var bytes = Utilities.base64Decode(b64);
+  if (bytes.length > DOC_MAX_BYTES) return { ok: false, error: 'TOO_BIG' };
+  var head = String.fromCharCode.apply(null, bytes.slice(0, 5).map(function (x) { return x & 255; }));
+  if (head !== '%PDF-') return { ok: false, error: 'NOT_PDF' };
+  // 同じ題名があれば置き換える（id は題名から決める）
+  var id = _sha256hex(title).slice(0, 12);
+  var at = Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyy-MM-dd HH:mm');
+  var rows = [];
+  for (var i = 0, k = 0; i < b64.length; i += DOC_PART, k++) {
+    rows.push([id, title, file, at, bytes.length, k, b64.slice(i, i + DOC_PART)]);
+  }
+  _docDel(id);
+  var sh = _shDocs();
+  sh.getRange(sh.getLastRow() + 1, 1, rows.length, 7).setNumberFormat('@').setValues(rows);
+  // 書き込んだものを読み直して、元と同じか確かめる
+  var back = _docGet(id);
+  if (!back.ok || back.b64 !== b64) return { ok: false, error: 'VERIFY_FAILED' };
+  return { ok: true, id: id, title: title, file: file, at: at, bytes: bytes.length, parts: rows.length };
 }
